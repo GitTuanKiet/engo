@@ -1,0 +1,35 @@
+# Build artifacts
+target/
+build/
+dist/
+*.rlib
+*.rmeta
+*.profraw
+rust-coverage.lcov
+
+# Native artifacts
+*.so
+*.dylib
+*.dll
+*.pdb
+*.dSYM/
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+*.swp
+*.swo
+
+# Local env and caches
+.cache/
+.tmp/
+__pycache__/
+*.py[cod]
+*.tmp
+*.log
+
+# Agent-local configuration
+.codex/
+.agents/
+AGENTS.md

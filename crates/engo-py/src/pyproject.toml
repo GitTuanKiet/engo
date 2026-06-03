@@ -1,0 +1,46 @@
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[project]
+name = "engo"
+version = "0.1.0"
+description = "Embedded hybrid retrieval engine"
+readme = "../README.md"
+license = { text = "MIT" }
+authors = [{ name = "GitTuanKiet" }]
+requires-python = ">=3.9"
+keywords = [
+    "vector-search",
+    "similarity-search",
+    "ann",
+    "hybrid-search",
+    "rag",
+    "embedding",
+]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Rust",
+    "Topic :: Database",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+
+[project.urls]
+Homepage = "https://github.com/GitTuanKiet/engo"
+Repository = "https://github.com/GitTuanKiet/engo"
+Issues = "https://github.com/GitTuanKiet/engo/issues"
+
+[tool.maturin]
+manifest-path = "../Cargo.toml"
+module-name = "engo._engo"
+python-packages = [ "engo" ]
+features = ["pyo3/extension-module", "pyo3/abi3-py39"]

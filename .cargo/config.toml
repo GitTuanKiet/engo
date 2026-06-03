@@ -1,0 +1,13 @@
+[build]
+incremental = true
+
+[net]
+git-fetch-with-cli = true
+
+[registries.crates-io]
+protocol = "sparse"
+
+# Keep local and CI x86_64 builds aligned with the AVX2-era baseline used by
+# performance-focused vector search crates. Non-x86_64 targets are unaffected.
+[target.'cfg(target_arch = "x86_64")']
+rustflags = ["-C", "target-cpu=x86-64-v3"]

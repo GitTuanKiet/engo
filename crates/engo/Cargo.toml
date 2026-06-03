@@ -1,0 +1,53 @@
+[package]
+name = "engo"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+publish = false
+
+[features]
+default = ["tantivy"]
+fastembed = ["dep:fastembed"]
+openai = ["dep:async-openai"]
+tantivy = ["dep:tantivy"]
+
+[lib]
+name = "engo"
+path = "src/lib.rs"
+
+[[bin]]
+name = "engo"
+path = "src/main.rs"
+
+[dependencies]
+fastembed = { version = "5.15.0", optional = true, default-features = false, features = [
+    "hf-hub-rustls-tls",
+    "ort-download-binaries-rustls-tls",
+] }
+async-openai = { version = "0.40.2", optional = true, default-features = false, features = [
+    "embedding",
+    "rustls",
+] }
+futures = "0.3.32"
+redb = "4.1.0"
+rkyv = { version = "0.8.16", features = ["alloc", "bytecheck", "std"] }
+serde = { version = "1.0.219", features = ["derive"] }
+serde_json = "1.0.140"
+tantivy = { version = "0.26.1", optional = true }
+thiserror = "2.0.12"
+tokio = { version = "1.52.3", features = ["rt-multi-thread"] }
+turbovec = "0.8.0"
+uuid = { version = "1.17.0", features = ["v4"] }
+libc = "0.2"
+
+[dev-dependencies]
+anyhow = "1.0"
+criterion = "0.8.2"
+tempfile = "3.20.0"
+
+[lints]
+workspace = true
