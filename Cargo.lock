@@ -3886,9 +3886,9 @@ checksum = "e421abadd41a4225275504ea4d6566923418b7f05506fbc9c0fe86ba7396114b"
 
 [[package]]
 name = "turbovec"
-version = "0.8.0"
+version = "0.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "499c587338ef613f0a19e633f6aa63fe42d7003c44886889b934841846c4d552"
+checksum = "e94b9aa05187dab1246f64f757bf7974b8128283658475b5134734eb5bca115f"
 dependencies = [
  "faer",
  "ndarray",
