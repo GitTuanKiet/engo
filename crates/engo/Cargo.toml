@@ -24,7 +24,7 @@ name = "engo"
 path = "src/main.rs"
 
 [dependencies]
-fastembed = { version = "5.15.0", optional = true, default-features = false, features = [
+fastembed = { version = "5.16.0", optional = true, default-features = false, features = [
     "hf-hub-rustls-tls",
     "ort-download-binaries-rustls-tls",
 ] }
